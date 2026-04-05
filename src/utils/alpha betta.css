@@ -1,0 +1,67 @@
+
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+header {
+    background: #222;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+section {
+    margin: 20px;
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table, th, td {
+    border: 1px solid black;
+    padding: 10px;
+    text-align: center;
+}
+
+button {
+    padding: 10px 20px;
+    background: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+function runDemo() {
+    let result = minimax(0, true);
+    document.getElementById("output").innerHTML =
+        "Best value using Minimax: " + result;
+}
+
+// Simple demo tree
+let values = [3, 5, 6, 9, 1, 2, 0, -1];
+
+function minimax(depth, isMax) {
+    if (depth == 3) {
+        return values.shift();
+    }
+
+    if (isMax) {
+        let best = -1000;
+        for (let i = 0; i < 2; i++) {
+            best = Math.max(best, minimax(depth + 1, false));
+        }
+        return best;
+    } else {
+        let best = 1000;
+        for (let i = 0; i < 2; i++) {
+            best = Math.min(best, minimax(depth + 1, true));
+        }
+        return best;
+    }
+}

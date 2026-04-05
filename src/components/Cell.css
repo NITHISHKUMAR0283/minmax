@@ -1,0 +1,44 @@
+/* Revert to previous larger cell styles */
+.cell {
+  width: 64px;
+  height: 64px;
+  font-size: 1.7rem;
+  background: rgba(255,255,255,0.92);
+  border: 2px solid #2563eb;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, box-shadow 0.18s, color 0.18s;
+  box-shadow: 0 1px 6px 0 rgba(37,99,235,0.10);
+  color: #2563eb;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  position: relative;
+  user-select: none;
+}
+.cell:hover:not(:disabled), .cell:focus-visible:not(:disabled) {
+  background: #eaf4ff;
+  border-color: #3b82f6;
+  color: #1e293b;
+  box-shadow: 0 0 0 4px #3b82f633;
+  z-index: 2;
+}
+.cell:active:not(:disabled) {
+  background: #dbeafe;
+  color: #1e293b;
+}
+.cell.highlight {
+  background: #eaf4ff;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 4px #3b82f633;
+  color: #1e293b;
+}
+.cell:disabled {
+  cursor: not-allowed;
+  background: #f3f4f6;
+  color: #b0b3b8;
+  border-color: #e5e7eb;
+  box-shadow: none;
+}

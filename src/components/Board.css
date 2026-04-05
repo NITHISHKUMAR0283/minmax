@@ -1,0 +1,42 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  grid-template-rows: repeat(3, 56px);
+  gap: 6px;
+  margin: 8px auto 8px auto;
+  background: rgba(255,255,255,0.82);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px 0 rgba(31, 38, 135, 0.10);
+  padding: 6px 6px 6px 6px;
+  backdrop-filter: blur(6px);
+  border: 1.5px solid #2563eb;
+  position: relative;
+  min-width: 180px;
+  min-height: 180px;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 64px);
+  grid-template-rows: repeat(3, 64px);
+  gap: 10px;
+  margin: auto auto auto auto;
+  background: rgba(255,255,255,0.82);
+  border-radius: 18px;
+  box-shadow: 0 4px 16px 0 rgba(31, 38, 135, 0.14);
+  padding: 16px 16px 14px 16px;
+  backdrop-filter: blur(8px);
+  border: 2px solid #2563eb;
+  position: relative;
+  min-width: 210px;
+  min-height: 210px;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.board:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  pointer-events: none;
+  box-shadow: 0 2px 24px 0 rgba(37,99,235,0.07);
+}
